@@ -23,10 +23,10 @@ export interface RecoveredTotals {
 }
 
 export const RECOVERED_TOTALS: RecoveredTotals = {
-  asOf: "2026-11-23",
-  nextUpdate: "2026-11-29",
+  asOf: "2026-12-06",
+  nextUpdate: "2026-12-13",
   wallets: 67,
-  closes: 1418,
-  lamportsFreed: "2607908432",
-  lamportsFreedSol: "2.607908432",
+  closes: 1419,
+  lamportsFreed: "2609422272",
+  lamportsFreedSol: "2.609422272",
 };
