@@ -18,6 +18,20 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    date: "2026-12-11",
+    title: "Homepage copy: the dust burn comes first",
+    body:
+      "The homepage now leads with the burn: burn a dust token and close " +
+      "its account in one step, or close an account that is already empty. " +
+      "The SOL held in either comes back to you. Nothing about the tool " +
+      "changed. The headline stays, the fee line and the transparency " +
+      "line stay, and the link previews for the homepage (Open Graph and " +
+      "Twitter cards) say the same thing with the rent range. The " +
+      "sentence this replaces, about closing empty SPL and Token-2022 " +
+      "accounts, is gone from the hero; both token programs still close " +
+      "exactly as before.",
+  },
+  {
     date: "2026-11-22",
     title: "Several dust tokens can now burn in one approval",
     body:

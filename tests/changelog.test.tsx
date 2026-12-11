@@ -110,22 +110,35 @@ describe("the changelog data list", () => {
     }
   });
 
-  it("announces the batched dust burn as the newest entry (owner decision 2026-11-22)", () => {
+  it("announces the homepage re-lead as the newest entry (owner decision 2026-12-07)", () => {
     expect(CHANGELOG[0].title).toBe(
-      "Several dust tokens can now burn in one approval"
+      "Homepage copy: the dust burn comes first"
     );
+    // The honest facts, pinned: it is a copy change, the lead sentence
+    // is the one the owner signed, and the tool itself did not change.
+    expect(CHANGELOG[0].body).toContain(
+      "burn a dust token and close its account in one step"
+    );
+    expect(CHANGELOG[0].body).toContain("Nothing about the tool changed");
+  });
+
+  it("keeps the batched dust burn entry with its headline facts (owner decision 2026-11-22)", () => {
+    const entry = CHANGELOG.find(
+      (e) => e.title === "Several dust tokens can now burn in one approval"
+    );
+    expect(entry).toBeDefined();
     // The honest headline facts, pinned: batch size, the popup math,
     // the unchanged single-account flow, the dual-arm ledger rule, and
     // the honest bound between the two readings.
-    expect(CHANGELOG[0].body).toContain("up to nine account pairs");
-    expect(CHANGELOG[0].body).toContain("took 47 approvals takes 6");
-    expect(CHANGELOG[0].body).toContain(
+    expect(entry!.body).toContain("up to nine account pairs");
+    expect(entry!.body).toContain("took 47 approvals takes 6");
+    expect(entry!.body).toContain(
       "Burning one account at a time works exactly as before"
     );
-    expect(CHANGELOG[0].body).toContain(
+    expect(entry!.body).toContain(
       "the per-account sum a batch charges"
     );
-    expect(CHANGELOG[0].body).toContain(
+    expect(entry!.body).toContain(
       "differ by at most 8 lamports per transaction"
     );
   });
