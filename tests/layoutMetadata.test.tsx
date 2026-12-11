@@ -19,7 +19,9 @@
  *     name and carries the fee fact.
  *
  * The openGraph and twitter descriptions describe rent with the range
- * wording; pinned so a copy edit cannot silently desync them.
+ * wording and, since the owner's 2026-12-07 pick, name the dust burn
+ * first; pinned so a copy edit cannot silently desync them. The twitter
+ * card carries the same sentence without the fee clause.
  */
 
 import { cleanup, render } from "@testing-library/react";
@@ -37,15 +39,21 @@ vi.mock("@vercel/analytics/react", () => ({
 import Layout, { metadata } from "../src/app/layout";
 
 describe("layout metadata rent wording", () => {
-  it("openGraph description carries the range wording", () => {
+  it("openGraph description carries the range wording and the dust burn", () => {
     expect(metadata.openGraph?.description).toBe(
-      "Empty token accounts lock about 0.00149 to 0.00208 SOL each as rent. Close them in a few transactions you sign yourself. Non-custodial, 1% success fee."
+      "Dust and empty token accounts lock about 0.00149 to 0.00208 SOL each as rent. Burn and close, or just close, in transactions you sign yourself. Non-custodial, 1% success fee."
     );
   });
 
-  it("twitter description carries the range wording", () => {
+  it("twitter description carries the range wording and the dust burn", () => {
     expect(metadata.twitter?.description).toBe(
-      "Empty token accounts lock about 0.00149 to 0.00208 SOL each as rent. Close them in a few transactions you sign yourself."
+      "Dust and empty token accounts lock about 0.00149 to 0.00208 SOL each as rent. Burn and close, or just close, in transactions you sign yourself."
+    );
+  });
+
+  it("the twitter card is the openGraph sentence without the fee clause", () => {
+    expect(metadata.openGraph?.description).toBe(
+      `${metadata.twitter?.description} Non-custodial, 1% success fee.`
     );
   });
 });

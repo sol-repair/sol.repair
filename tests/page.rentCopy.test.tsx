@@ -116,6 +116,55 @@ describe("homepage rent copy matches the two-regime reality", () => {
   });
 });
 
+describe("homepage lead copy (the owner's 2026-12-07 pick)", () => {
+  it("names the dust burn first, under an unchanged headline", () => {
+    const { container } = render(<Home />);
+
+    // The headline stays brand-led and exactly as it was.
+    const h1 = container.querySelector("h1");
+    expect(h1?.textContent).toBe("Reclaim SOL from empty token accounts.");
+
+    // The sentence under the transparency line now leads with the
+    // burn-and-close. Pinned word for word: the owner signed it.
+    const lead = Array.from(container.querySelectorAll("p")).find(
+      (p) => (p.textContent ?? "").startsWith("Burn a dust token")
+    );
+    expect(lead?.textContent).toBe(
+      "Burn a dust token and close its account in one step, or close an account that is already empty. The SOL held in either comes back to you."
+    );
+
+    // The sentence it replaced is gone from the page.
+    expect(
+      screen.queryByText(/Close empty SPL and Token-2022 accounts and recover/)
+    ).toBeNull();
+
+    // The optional warning sentence was offered and not taken.
+    expect(screen.queryByText(/cannot be undone/)).toBeNull();
+
+    // It sits between the transparency line and the rent range line.
+    const transparency = Array.from(container.querySelectorAll("p")).find((p) =>
+      (p.textContent ?? "").startsWith("As transparent as it gets:")
+    );
+    const range = screen.getByText(
+      /Most empty token accounts hold about 0\.00149 to 0\.00208 SOL/
+    );
+    expect(transparency).toBeTruthy();
+    expect(
+      transparency!.compareDocumentPosition(lead!) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+    expect(
+      lead!.compareDocumentPosition(range) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+
+    // The project writing rules hold on the new copy.
+    const text = `${h1?.textContent ?? ""} ${lead?.textContent ?? ""}`;
+    expect(text.includes("\u2014") || text.includes("\u2013")).toBe(false);
+    expect(/\p{Extended_Pictographic}/u.test(text)).toBe(false);
+    expect(text.includes("!")).toBe(false);
+  });
+});
+
 describe("homepage fee and transparency lines", () => {
   it("leads with the bold fee line and the transparency line below it", () => {
     const { container } = render(<Home />);

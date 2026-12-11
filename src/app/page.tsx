@@ -88,8 +88,9 @@ export default function Home() {
           .
         </p>
         <p className="mb-4 text-zinc-300">
-          Close empty SPL and Token-2022 accounts and recover the SOL held in
-          them.
+          Burn a dust token and close its account in one step, or close an
+          account that is already empty. The SOL held in either comes back to
+          you.
         </p>
         <p className="mb-6 font-mono text-xs leading-relaxed text-zinc-400">
           Most empty token accounts hold about 0.00149 to 0.00208 SOL,
