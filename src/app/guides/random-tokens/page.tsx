@@ -5,6 +5,13 @@ import { guideSchema } from "@/lib/guideSchema";
 import { GuideBreadcrumb, JsonLd } from "@/components/GuideBreadcrumb";
 import { SiteHeader } from "@/components/SiteHeader";
 import { GuideToc } from "@/components/GuideToc";
+import {
+  RENT_RANGE_HIGH_TEXT,
+  RENT_RANGE_LOW_TEXT,
+  TOKEN_ACCOUNT_RENT_LAMPORTS_CURRENT,
+  TOKEN_ACCOUNT_RENT_LAMPORTS_LEGACY,
+  withThousandsSeparators,
+} from "@/lib/rent";
 
 export const metadata: Metadata = pageMetadata({
   title: "Why do I have random tokens in my wallet?",
@@ -77,9 +84,12 @@ export default function RandomTokensGuide() {
               The tokens are not the cost. The account holding them is. Every
               token account on Solana must keep a deposit of rent to stay
               open. For a standard token account, that deposit is between
-              about 0.00149 and 0.00208 SOL, depending on when it was
-              created: accounts created before September 4, 2026 hold
-              2,039,280 lamports, and newer ones hold 1,488,440 lamports. It
+              about {RENT_RANGE_LOW_TEXT} and {RENT_RANGE_HIGH_TEXT} SOL, depending on when it was
+              created: accounts created before September 4, 2026 hold{" "}
+              {withThousandsSeparators(TOKEN_ACCOUNT_RENT_LAMPORTS_LEGACY)}{" "}
+              lamports, and newer ones hold{" "}
+              {withThousandsSeparators(TOKEN_ACCOUNT_RENT_LAMPORTS_CURRENT)}{" "}
+              lamports. It
               sits there for as long as the
               account exists. It does not drain away. It is your SOL, held in
               an account you never asked for.

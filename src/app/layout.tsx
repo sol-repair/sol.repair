@@ -3,6 +3,10 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 import { IS_MAINNET } from "@/lib/solana/connection";
+// The rent range in the two descriptions below is derived from the era
+// table, so it moves with the one constant on the day a further rent step
+// activates (src/lib/rent.ts).
+import { RENT_RANGE_HIGH_TEXT, RENT_RANGE_LOW_TEXT } from "@/lib/rent";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -33,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "SOL.repair | Reclaim SOL from Empty Token Accounts",
     description:
-      "Empty token accounts lock about 0.00149 to 0.00208 SOL each as rent. Close them in a few transactions you sign yourself. Non-custodial, 1% success fee.",
+      `Empty token accounts lock about ${RENT_RANGE_LOW_TEXT} to ${RENT_RANGE_HIGH_TEXT} SOL each as rent. Close them in a few transactions you sign yourself. Non-custodial, 1% success fee.`,
     url: "https://sol.repair",
     siteName: "SOL.repair",
     type: "website",
@@ -42,7 +46,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "SOL.repair | Reclaim SOL from Empty Token Accounts",
     description:
-      "Empty token accounts lock about 0.00149 to 0.00208 SOL each as rent. Close them in a few transactions you sign yourself.",
+      `Empty token accounts lock about ${RENT_RANGE_LOW_TEXT} to ${RENT_RANGE_HIGH_TEXT} SOL each as rent. Close them in a few transactions you sign yourself.`,
   },
   // Hidden from search engines everywhere except mainnet. Gated on the same
   // env var as the network itself, so the mainnet launch can't forget to

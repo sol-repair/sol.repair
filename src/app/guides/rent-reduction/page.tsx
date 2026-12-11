@@ -5,6 +5,22 @@ import { guideSchema } from "@/lib/guideSchema";
 import { GuideBreadcrumb, JsonLd } from "@/components/GuideBreadcrumb";
 import { SiteHeader } from "@/components/SiteHeader";
 import { GuideToc } from "@/components/GuideToc";
+import {
+  RENT_ERAS,
+  TOKEN_ACCOUNT_DATA_LENGTH,
+  formatRentSol,
+  rentEraDeposit,
+  withThousandsSeparators,
+} from "@/lib/rent";
+
+// The schedule table's figures come from the era table (src/lib/rent.ts).
+// Its status cells are copy, and they stay typed below.
+const rateText = (step: number): string =>
+  withThousandsSeparators(RENT_ERAS[step].lamportsPerByte);
+const depositText = (step: number): string =>
+  withThousandsSeparators(rentEraDeposit(step, TOKEN_ACCOUNT_DATA_LENGTH));
+const depositSolText = (step: number): string =>
+  formatRentSol(BigInt(rentEraDeposit(step, TOKEN_ACCOUNT_DATA_LENGTH)));
 
 export const metadata: Metadata = pageMetadata({
   title: "Solana rent cuts: how to reclaim your excess SOL",
@@ -106,41 +122,41 @@ export default function RentReductionGuide() {
                 </thead>
                 <tbody className="text-zinc-300">
                   <tr className="border-b border-zinc-900">
-                    <td className="py-2 pr-4">6,960</td>
+                    <td className="py-2 pr-4">{rateText(0)}</td>
                     <td className="py-2 pr-4">
-                      2,039,280 lamports (0.00203928 SOL)
+                      {depositText(0)} lamports ({depositSolText(0)} SOL)
                     </td>
                     <td className="py-2">
                       Old minimum, before September 4, 2026
                     </td>
                   </tr>
                   <tr className="border-b border-zinc-900">
-                    <td className="py-2 pr-4">6,333</td>
-                    <td className="py-2 pr-4">1,855,569 lamports</td>
+                    <td className="py-2 pr-4">{rateText(1)}</td>
+                    <td className="py-2 pr-4">{depositText(1)} lamports</td>
                     <td className="py-2">Step 1, live September 4, 2026</td>
                   </tr>
                   <tr className="border-b border-zinc-900">
-                    <td className="py-2 pr-4">5,080</td>
+                    <td className="py-2 pr-4">{rateText(2)}</td>
                     <td className="py-2 pr-4">
-                      1,488,440 lamports (0.00148844 SOL)
+                      {depositText(2)} lamports ({depositSolText(2)} SOL)
                     </td>
                     <td className="py-2">
                       Step 2, current (chain-verified September 14, 2026)
                     </td>
                   </tr>
                   <tr className="border-b border-zinc-900">
-                    <td className="py-2 pr-4">2,575</td>
-                    <td className="py-2 pr-4">would be 754,475 lamports</td>
+                    <td className="py-2 pr-4">{rateText(3)}</td>
+                    <td className="py-2 pr-4">would be {depositText(3)} lamports</td>
                     <td className="py-2">Step 3, not yet switched on</td>
                   </tr>
                   <tr className="border-b border-zinc-900">
-                    <td className="py-2 pr-4">1,322</td>
-                    <td className="py-2 pr-4">would be 387,346 lamports</td>
+                    <td className="py-2 pr-4">{rateText(4)}</td>
+                    <td className="py-2 pr-4">would be {depositText(4)} lamports</td>
                     <td className="py-2">Step 4, not yet switched on</td>
                   </tr>
                   <tr>
-                    <td className="py-2 pr-4">696</td>
-                    <td className="py-2 pr-4">would be 203,928 lamports</td>
+                    <td className="py-2 pr-4">{rateText(5)}</td>
+                    <td className="py-2 pr-4">would be {depositText(5)} lamports</td>
                     <td className="py-2">Step 5, not yet switched on</td>
                   </tr>
                 </tbody>
