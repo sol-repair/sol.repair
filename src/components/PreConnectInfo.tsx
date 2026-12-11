@@ -11,6 +11,8 @@
  * touching the wallet chunk.
  */
 
+import { EXAMPLE_SCAN } from "@/lib/rent";
+
 export function PreConnectInfo() {
   return (
     <>
@@ -96,7 +98,7 @@ export function PreConnectInfo() {
               </span>
             </span>
             <span className="whitespace-nowrap text-right font-semibold text-emerald-400">
-              recovers 0.002039 SOL
+              recovers {EXAMPLE_SCAN.solTexts[0]} SOL
             </span>
           </div>
           <div className="flex items-start gap-2 rounded-md border border-zinc-800/60 bg-black/20 p-2 font-mono text-[11px] leading-relaxed text-zinc-400">
@@ -121,7 +123,7 @@ export function PreConnectInfo() {
               </span>
             </span>
             <span className="whitespace-nowrap text-right font-semibold text-emerald-400">
-              recovers 0.002074 SOL
+              recovers {EXAMPLE_SCAN.solTexts[1]} SOL
             </span>
           </div>
           <div className="flex items-start gap-2 rounded-md border border-zinc-800/60 bg-black/20 p-2 font-mono text-[11px] leading-relaxed text-zinc-400">
@@ -140,11 +142,11 @@ export function PreConnectInfo() {
               </span>
             </span>
             <span className="whitespace-nowrap text-right font-semibold text-emerald-400">
-              recovers 0.001488 SOL
+              recovers {EXAMPLE_SCAN.solTexts[2]} SOL
             </span>
           </div>
           <p className="mt-2 text-emerald-400">
-            0.005601 SOL recoverable · 1 transaction
+            {EXAMPLE_SCAN.totalText} SOL recoverable · 1 transaction
           </p>
         </div></section>
 

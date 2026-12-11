@@ -5,6 +5,7 @@ import { guideSchema } from "@/lib/guideSchema";
 import { GuideBreadcrumb, JsonLd } from "@/components/GuideBreadcrumb";
 import { SiteHeader } from "@/components/SiteHeader";
 import { GuideToc } from "@/components/GuideToc";
+import { RENT_RANGE_HIGH_TEXT, RENT_RANGE_LOW_TEXT } from "@/lib/rent";
 
 export const metadata: Metadata = pageMetadata({
   title: "How to close empty token accounts",
@@ -62,7 +63,7 @@ export default function CloseTokenAccountsGuide() {
             </p>
             <p className="mt-2">
               How much is in there depends on when the account was created:
-              about 0.00149 to 0.00208 SOL today. The{" "}
+              about {RENT_RANGE_LOW_TEXT} to {RENT_RANGE_HIGH_TEXT} SOL today. The{" "}
               <Link
                 href="/guides/solana-rent"
                 className="underline underline-offset-2 hover:text-zinc-100"

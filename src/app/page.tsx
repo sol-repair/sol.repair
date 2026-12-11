@@ -23,6 +23,7 @@ import { PreConnectInfo } from "@/components/PreConnectInfo";
 import { ToolLinksSection } from "@/components/ToolLinksSection";
 import GuidesSection from "@/components/GuidesSection";
 import { RECOVERED_TOTALS } from "@/lib/recoveredTotals";
+import { RENT_RANGE_HIGH_TEXT, RENT_RANGE_LOW_TEXT } from "@/lib/rent";
 
 const MONTHS = [
   "January", "February", "March", "April", "May", "June", "July",
@@ -92,8 +93,8 @@ export default function Home() {
           them.
         </p>
         <p className="mb-6 font-mono text-xs leading-relaxed text-zinc-400">
-          Most empty token accounts hold about 0.00149 to 0.00208 SOL,
-          depending on when they were created.
+          Most empty token accounts hold about {RENT_RANGE_LOW_TEXT} to{" "}
+          {RENT_RANGE_HIGH_TEXT} SOL, depending on when they were created.
         </p>
         <p className="mb-6 font-mono text-xs leading-relaxed text-zinc-400">
           <span className="font-bold text-white">

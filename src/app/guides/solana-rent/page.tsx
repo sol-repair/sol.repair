@@ -7,6 +7,20 @@ import { GuideBreadcrumb, JsonLd } from "@/components/GuideBreadcrumb";
 import { GuideToc } from "@/components/GuideToc";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { guideSchema } from "@/lib/guideSchema";
+import {
+  RENT_RANGE_HIGH_TEXT,
+  RENT_RANGE_LOW_TEXT,
+  TOKEN_ACCOUNT_RENT_LAMPORTS_CURRENT,
+  TOKEN_ACCOUNT_DATA_LENGTH,
+  formatAboutSol,
+  rentEraDeposit,
+  withThousandsSeparators,
+} from "@/lib/rent";
+
+// The per-era figures in the first paragraph come from the era table
+// (src/lib/rent.ts); none is typed here.
+const OLDEST_DEPOSIT = rentEraDeposit(0, TOKEN_ACCOUNT_DATA_LENGTH);
+const STEP_ONE_DEPOSIT = rentEraDeposit(1, TOKEN_ACCOUNT_DATA_LENGTH);
 
 export const metadata: Metadata = pageMetadata({
   title: "What is Solana rent?",
@@ -52,12 +66,16 @@ export default function SolanaRentGuide() {
               at a time. Instead it requires a minimum balance sitting in the
               account, always enough to cover the storage. This is called
               rent-exempt. For a standard token account created before
-              September 4, 2026, that minimum is 2,039,280 lamports, about
-              0.00204 SOL. The network lowered the rate that day, and has
-              lowered it again since. An account created after September 4
-              but before the most recent cut holds 1,855,569 lamports,
-              about 0.00186 SOL, and one created today holds 1,488,440
-              lamports, about 0.00149 SOL.
+              September 4, 2026, that minimum is{" "}
+              {withThousandsSeparators(OLDEST_DEPOSIT)} lamports, about{" "}
+              {formatAboutSol(OLDEST_DEPOSIT)} SOL. The network lowered the rate
+              that day, and has lowered it again since. An account created
+              after September 4 but before the most recent cut holds{" "}
+              {withThousandsSeparators(STEP_ONE_DEPOSIT)} lamports, about{" "}
+              {formatAboutSol(STEP_ONE_DEPOSIT)} SOL, and one created today
+              holds {withThousandsSeparators(TOKEN_ACCOUNT_RENT_LAMPORTS_CURRENT)}{" "}
+              lamports, about {formatAboutSol(TOKEN_ACCOUNT_RENT_LAMPORTS_CURRENT)}{" "}
+              SOL.
             </p>
             <p className="mt-2">
               The important part: it is a deposit. It does not get spent while
@@ -74,7 +92,7 @@ export default function SolanaRentGuide() {
               <div className="rounded-md border border-zinc-800 bg-zinc-950 p-3 text-zinc-300">
                 <span className="text-zinc-400">Empty token account</span>
                 <br />
-                holds about 0.00149 to 0.00208 SOL of rent
+                holds about {RENT_RANGE_LOW_TEXT} to {RENT_RANGE_HIGH_TEXT} SOL of rent
               </div>
               <div className="text-center text-zinc-400">↓</div>
               <div className="rounded-md border border-zinc-800 bg-zinc-950 p-3 text-zinc-300">
